@@ -4,7 +4,7 @@ import type * as React from 'react';
 
 export const metadata: Metadata = {
   title: 'Linzer Hub — Multi-Tenant Collaborative Workspace',
-  description: 'Linzer Examples Full Featured Application (Stage 1 Walking Skeleton)',
+  description: 'Linzer Examples Full Featured Application (Stage 2 Identity, Sessions & GDPR)',
 };
 
 const ZERO_FLASH_THEME_SCRIPT = `

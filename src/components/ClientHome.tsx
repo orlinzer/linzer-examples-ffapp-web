@@ -3,8 +3,8 @@
 import * as React from 'react';
 import { createFfappClient } from '@ffapp/api-client';
 import type { ReadinessResponse, SystemMetaResponse } from '@ffapp/contracts';
-import type { SupportedLocale } from '@ffapp/core';
-import { SystemStatusDashboard } from '@ffapp/ui-web';
+import { createCrossTabSyncChannel, type SupportedLocale } from '@ffapp/core';
+import { AuthAccountPanel, SystemStatusDashboard } from '@ffapp/ui-web';
 
 export interface ClientHomeProps {
   initialMeta: SystemMetaResponse | null;
@@ -24,6 +24,14 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
     if (current === 'dark' || current === 'light') {
       setTheme(current);
     }
+
+    const sync = createCrossTabSyncChannel((msg) => {
+      if (msg.type === 'THEME_CHANGE' && (msg.value === 'dark' || msg.value === 'light')) {
+        setTheme(msg.value);
+        document.documentElement.setAttribute('data-theme', msg.value);
+      }
+    });
+    return () => sync.close();
   }, []);
 
   const handleToggleTheme = () => {
@@ -35,18 +43,35 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
     } catch {
       // ignore storage quota errors
     }
+    const sync = createCrossTabSyncChannel();
+    sync.broadcast({ type: 'THEME_CHANGE', value: next });
+    sync.close();
   };
 
   const handleToggleLocale = () => {
     setLocale((prev) => (prev === 'en' ? 'he' : 'en'));
   };
 
+  const handlePurgeLocalData = React.useCallback(async () => {
+    try {
+      for (const k of Object.keys(localStorage)) {
+        if (k.startsWith('ffapp-draft:') || k.startsWith('ffapp-cache:')) {
+          localStorage.removeItem(k);
+        }
+      }
+      sessionStorage.clear();
+    } catch {
+      // ignore storage restrictions
+    }
+  }, []);
+
+  const apiBaseUrl =
+    process.env['NEXT_PUBLIC_API_BASE_URL'] ||
+    (typeof window !== 'undefined' ? window.location.origin : '');
+
   const handleRefresh = async () => {
     try {
-      const baseUrl =
-        process.env['NEXT_PUBLIC_API_BASE_URL'] ||
-        (typeof window !== 'undefined' ? window.location.origin : '');
-      const client = createFfappClient({ baseUrl });
+      const client = createFfappClient({ baseUrl: apiBaseUrl });
       const [metaRes, readyRes] = await Promise.all([
         client.GET('/api/v1/meta'),
         client.GET('/readyz'),
@@ -76,6 +101,21 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
       onRefresh={() => {
         void handleRefresh();
       }}
-    />
+    >
+      <AuthAccountPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        onPurgeLocalData={handlePurgeLocalData}
+        footerSlot={
+          <div style={{ fontSize: '12px', color: 'var(--ffapp-text-muted, #475569)' }}>
+            Public GDPR self-service deletion:{' '}
+            <a href="/account-deletion" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              /account-deletion
+            </a>
+          </div>
+        }
+      />
+    </SystemStatusDashboard>
   );
 }

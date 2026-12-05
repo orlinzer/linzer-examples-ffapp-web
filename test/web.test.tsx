@@ -37,6 +37,8 @@ describe('linzer-examples-ffapp-web ClientHome', () => {
     );
 
     expect(screen.getByText('Linzer Hub')).toBeTruthy();
+    expect(screen.getByText('Continue as Guest')).toBeTruthy();
+    expect(screen.getByText('/account-deletion')).toBeTruthy();
     expect(container.querySelector('[dir="ltr"]')).not.toBeNull();
 
     fireEvent.click(screen.getByText('עברית (RTL)'));
