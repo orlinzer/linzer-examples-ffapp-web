@@ -2,9 +2,9 @@
 
 import * as React from 'react';
 import { createFfappClient } from '@ffapp/api-client';
-import type { ReadinessResponse, SystemMetaResponse } from '@ffapp/contracts';
+import type { ReadinessResponse, SystemMetaResponse, UserProfile } from '@ffapp/contracts';
 import { createCrossTabSyncChannel, type SupportedLocale } from '@ffapp/core';
-import { AuthAccountPanel, SystemStatusDashboard } from '@ffapp/ui-web';
+import { AuthAccountPanel, SystemStatusDashboard, WorkspaceHubPanel } from '@ffapp/ui-web';
 
 export interface ClientHomeProps {
   initialMeta: SystemMetaResponse | null;
@@ -18,6 +18,7 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
   const [errorMessage, setErrorMessage] = React.useState<string | null>(initialError);
   const [locale, setLocale] = React.useState<SupportedLocale>('en');
   const [theme, setTheme] = React.useState<'light' | 'dark'>('light');
+  const [authUser, setAuthUser] = React.useState<UserProfile | null>(null);
 
   React.useEffect(() => {
     const current = document.documentElement.getAttribute('data-theme');
@@ -107,14 +108,27 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
         mode="cookie"
         locale={locale}
         onPurgeLocalData={handlePurgeLocalData}
+        onAuthChanged={(u) => setAuthUser(u)}
         footerSlot={
-          <div style={{ fontSize: '12px', color: 'var(--ffapp-text-muted, #475569)' }}>
-            Public GDPR self-service deletion:{' '}
+          <div style={{ fontSize: '12px', color: 'var(--ffapp-text-muted, #475569)', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <a href="/hub/linzer-public-showcase" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              Public Showcase Hub
+            </a>
+            <a href="/admin" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              /admin Console
+            </a>
             <a href="/account-deletion" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
               /account-deletion
             </a>
           </div>
         }
+      />
+      <WorkspaceHubPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        user={authUser}
+        accessToken={null}
       />
     </SystemStatusDashboard>
   );
