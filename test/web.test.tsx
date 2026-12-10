@@ -58,6 +58,7 @@ describe('linzer-examples-ffapp-web ClientHome', () => {
     expect(screen.getByText('Accept All')).toBeTruthy();
     expect(screen.getByText(/explore Stage 3 Workspaces/i)).toBeTruthy();
     expect(screen.getByText('Plans, Quotas & Monetization')).toBeTruthy();
+    expect(screen.getByText(/EU AI Act Art. 50:/i)).toBeTruthy();
     expect(container.querySelector('[dir="ltr"]')).not.toBeNull();
 
     fireEvent.click(screen.getByText('עברית (RTL)'));

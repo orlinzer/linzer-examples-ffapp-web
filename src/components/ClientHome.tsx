@@ -5,6 +5,7 @@ import { createFfappClient } from '@ffapp/api-client';
 import type { ReadinessResponse, SystemMetaResponse, UserProfile } from '@ffapp/contracts';
 import { createCrossTabSyncChannel, type SupportedLocale } from '@ffapp/core';
 import {
+  AiAssistantPanel,
   AuthAccountPanel,
   BillingMonetizationPanel,
   ComplianceSupportPanel,
@@ -166,6 +167,13 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
         accessToken={null}
       />
       <WorkspaceHubPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        user={authUser}
+        accessToken={null}
+      />
+      <AiAssistantPanel
         apiBaseUrl={apiBaseUrl}
         mode="cookie"
         locale={locale}
