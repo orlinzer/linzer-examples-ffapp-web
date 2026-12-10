@@ -59,7 +59,8 @@ describe('linzer-examples-ffapp-web ClientHome', () => {
     expect(screen.getByText(/explore Stage 3 Workspaces/i)).toBeTruthy();
     expect(screen.getByText('Plans, Quotas & Monetization')).toBeTruthy();
     expect(screen.getByText(/EU AI Act Art. 50:/i)).toBeTruthy();
-    expect(screen.getAllByText(/WebRTC Real-Time Rooms/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/WebRTC Real-Time Rooms/i)).toBeTruthy();
+    expect(screen.getByText(/Native Extensions, Geo, Calendar, QR & Voice/i)).toBeTruthy();
     expect(container.querySelector('[dir="ltr"]')).not.toBeNull();
 
     fireEvent.click(screen.getByText('עברית (RTL)'));

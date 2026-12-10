@@ -10,6 +10,7 @@ import {
   BillingMonetizationPanel,
   ComplianceSupportPanel,
   CookieConsentBanner,
+  DomainExtensionsPanel,
   LegalReacceptanceGate,
   NotificationCenterPanel,
   RtcRoomsPanel,
@@ -182,6 +183,13 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
         accessToken={null}
       />
       <RtcRoomsPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        user={authUser}
+        accessToken={null}
+      />
+      <DomainExtensionsPanel
         apiBaseUrl={apiBaseUrl}
         mode="cookie"
         locale={locale}
