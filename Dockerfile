@@ -21,6 +21,7 @@ RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
 COPY --from=builder /workspace/linzer-examples-ffapp-web/.next/standalone ./
 COPY --from=builder /workspace/linzer-examples-ffapp-web/.next/static ./linzer-examples-ffapp-web/.next/static
+COPY --from=builder /workspace/linzer-examples-ffapp-web/public ./linzer-examples-ffapp-web/public
 
 RUN chown -R appuser:appgroup /app
 

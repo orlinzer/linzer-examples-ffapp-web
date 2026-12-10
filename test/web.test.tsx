@@ -1,9 +1,12 @@
 import * as React from 'react';
-import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ClientHome } from '../src/components/ClientHome';
 
 describe('linzer-examples-ffapp-web ClientHome', () => {
+  afterEach(() => {
+    cleanup();
+  });
   it('renders SSR data and switches theme + RTL direction interactively', () => {
     const { container } = render(
       <ClientHome
@@ -40,6 +43,10 @@ describe('linzer-examples-ffapp-web ClientHome', () => {
     expect(screen.getByText('Continue as Guest')).toBeTruthy();
     expect(screen.getByText('/account-deletion')).toBeTruthy();
     expect(screen.getByText('Public Showcase Hub')).toBeTruthy();
+    expect(screen.getByText('Help & FAQ')).toBeTruthy();
+    expect(screen.getByText('System Status')).toBeTruthy();
+    expect(screen.getByText('Reject Non-Essential')).toBeTruthy();
+    expect(screen.getByText('Accept All')).toBeTruthy();
     expect(screen.getByText(/explore Stage 3 Workspaces/i)).toBeTruthy();
     expect(container.querySelector('[dir="ltr"]')).not.toBeNull();
 

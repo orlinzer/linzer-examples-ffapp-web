@@ -4,7 +4,15 @@ import * as React from 'react';
 import { createFfappClient } from '@ffapp/api-client';
 import type { ReadinessResponse, SystemMetaResponse, UserProfile } from '@ffapp/contracts';
 import { createCrossTabSyncChannel, type SupportedLocale } from '@ffapp/core';
-import { AuthAccountPanel, SystemStatusDashboard, WorkspaceHubPanel } from '@ffapp/ui-web';
+import {
+  AuthAccountPanel,
+  ComplianceSupportPanel,
+  CookieConsentBanner,
+  LegalReacceptanceGate,
+  NotificationCenterPanel,
+  SystemStatusDashboard,
+  WorkspaceHubPanel,
+} from '@ffapp/ui-web';
 
 export interface ClientHomeProps {
   initialMeta: SystemMetaResponse | null;
@@ -117,13 +125,50 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
             <a href="/admin" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
               /admin Console
             </a>
+            <a href="/help" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              Help &amp; FAQ
+            </a>
+            <a href="/status" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              System Status
+            </a>
+            <a href="/privacy" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              Privacy Policy
+            </a>
+            <a href="/terms" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              Terms of Service
+            </a>
+            <a href="/licenses" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              OSS Licenses
+            </a>
             <a href="/account-deletion" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
               /account-deletion
             </a>
           </div>
         }
       />
+      <CookieConsentBanner apiBaseUrl={apiBaseUrl} locale={locale} />
+      <LegalReacceptanceGate
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        user={authUser}
+        accessToken={null}
+      />
+      <NotificationCenterPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        user={authUser}
+        accessToken={null}
+      />
       <WorkspaceHubPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        user={authUser}
+        accessToken={null}
+      />
+      <ComplianceSupportPanel
         apiBaseUrl={apiBaseUrl}
         mode="cookie"
         locale={locale}
