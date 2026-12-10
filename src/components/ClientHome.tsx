@@ -6,6 +6,7 @@ import type { ReadinessResponse, SystemMetaResponse, UserProfile } from '@ffapp/
 import { createCrossTabSyncChannel, type SupportedLocale } from '@ffapp/core';
 import {
   AuthAccountPanel,
+  BillingMonetizationPanel,
   ComplianceSupportPanel,
   CookieConsentBanner,
   LegalReacceptanceGate,
@@ -140,6 +141,9 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
             <a href="/licenses" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
               OSS Licenses
             </a>
+            <a href="/billing" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
+              Plans &amp; Billing
+            </a>
             <a href="/account-deletion" style={{ color: 'var(--ffapp-accent-primary, #4338ca)' }}>
               /account-deletion
             </a>
@@ -162,6 +166,13 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
         accessToken={null}
       />
       <WorkspaceHubPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        user={authUser}
+        accessToken={null}
+      />
+      <BillingMonetizationPanel
         apiBaseUrl={apiBaseUrl}
         mode="cookie"
         locale={locale}

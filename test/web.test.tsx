@@ -1,13 +1,22 @@
 import * as React from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ClientHome } from '../src/components/ClientHome';
 
 describe('linzer-examples-ffapp-web ClientHome', () => {
   afterEach(() => {
     cleanup();
+    vi.unstubAllGlobals();
   });
-  it('renders SSR data and switches theme + RTL direction interactively', () => {
+  it('renders SSR data and switches theme + RTL direction interactively', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => ({ currency: 'USD', country_code: 'US', vat_rate_pct: 0, plans: [] }),
+      }),
+    );
     const { container } = render(
       <ClientHome
         initialMeta={{
@@ -48,10 +57,12 @@ describe('linzer-examples-ffapp-web ClientHome', () => {
     expect(screen.getByText('Reject Non-Essential')).toBeTruthy();
     expect(screen.getByText('Accept All')).toBeTruthy();
     expect(screen.getByText(/explore Stage 3 Workspaces/i)).toBeTruthy();
+    expect(screen.getByText('Plans, Quotas & Monetization')).toBeTruthy();
     expect(container.querySelector('[dir="ltr"]')).not.toBeNull();
 
     fireEvent.click(screen.getByText('עברית (RTL)'));
     expect(container.querySelector('[dir="rtl"]')).not.toBeNull();
     expect(screen.getByText('לינזר האב')).toBeTruthy();
+    await Promise.resolve();
   });
 });
