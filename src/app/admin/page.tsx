@@ -2,7 +2,12 @@
 
 import * as React from 'react';
 import type { UserProfile } from '@ffapp/contracts';
-import { AdminModerationDlqPanel, AuthAccountPanel, WorkspaceHubPanel } from '@ffapp/ui-web';
+import {
+  AdminFlagsReplayPanel,
+  AdminModerationDlqPanel,
+  AuthAccountPanel,
+  WorkspaceHubPanel,
+} from '@ffapp/ui-web';
 
 export default function AdminConsolePage() {
   const [user, setUser] = React.useState<UserProfile | null>(null);
@@ -30,6 +35,13 @@ export default function AdminConsolePage() {
         accessToken={null}
       />
       <AdminModerationDlqPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale="en"
+        user={user}
+        accessToken={null}
+      />
+      <AdminFlagsReplayPanel
         apiBaseUrl={apiBaseUrl}
         mode="cookie"
         locale="en"

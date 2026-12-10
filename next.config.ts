@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  productionBrowserSourceMaps: false,
   outputFileTracingRoot: path.join(__dirname, '..'),
   transpilePackages: [
     '@ffapp/contracts',
