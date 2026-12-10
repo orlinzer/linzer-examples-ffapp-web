@@ -12,6 +12,7 @@ import {
   CookieConsentBanner,
   LegalReacceptanceGate,
   NotificationCenterPanel,
+  RtcRoomsPanel,
   SystemStatusDashboard,
   WorkspaceHubPanel,
 } from '@ffapp/ui-web';
@@ -174,6 +175,13 @@ export function ClientHome({ initialMeta, initialReadiness, initialError = null 
         accessToken={null}
       />
       <AiAssistantPanel
+        apiBaseUrl={apiBaseUrl}
+        mode="cookie"
+        locale={locale}
+        user={authUser}
+        accessToken={null}
+      />
+      <RtcRoomsPanel
         apiBaseUrl={apiBaseUrl}
         mode="cookie"
         locale={locale}
